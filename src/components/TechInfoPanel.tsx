@@ -23,6 +23,8 @@ export function TechInfoPanel({ logs }: TechInfoPanelProps) {
 
   return (
     <section className="flex h-full flex-col gap-3">
+      {/* 1 & 2. 앱 기술 소개 영역 */}
+      <div data-guide-id="tech-info" className="flex flex-col gap-3">
       {/* 1. 웹(Web)과 앱(App)의 차이 */}
       <div className="rounded-2xl border border-slate-200 bg-white p-3.5 shadow-sm">
         <div className="mb-2.5 flex items-center gap-2">
@@ -103,9 +105,13 @@ export function TechInfoPanel({ logs }: TechInfoPanelProps) {
           </div>
         </div>
       </div>
+      </div>
 
       {/* 3. 실시간 터치 이벤트 로그 박스 */}
-      <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-sm">
+      <div
+        data-guide-id="tech-logs"
+        className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-sm"
+      >
         <div className="flex shrink-0 items-center justify-between border-b border-slate-800 bg-slate-900 px-3.5 py-2.5">
           <div className="flex items-center gap-2">
             <Terminal className="h-4 w-4 text-emerald-400" />

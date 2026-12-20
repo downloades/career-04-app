@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { RotateCcw, Smartphone } from 'lucide-react';
+import { HelpCircle, RotateCcw, Smartphone } from 'lucide-react';
 import { DeviceController } from './components/DeviceController';
+import { ScreenGuideOverlay } from './components/ScreenGuideOverlay';
 import { SmartphoneMockup } from './components/SmartphoneMockup';
 import { TechInfoPanel } from './components/TechInfoPanel';
 import { FORTUNE_POOL, INITIAL_STATE, loadInitialState, STORAGE_KEY } from './data/initialData';
@@ -29,6 +30,7 @@ const TAB_LABELS: Record<TabId, string> = {
 export function App() {
   const [appState, setAppState] = useState<PersistedAppState>(() => loadInitialState());
   const [resetCount, setResetCount] = useState(0);
+  const [isGuideOpen, setIsGuideOpen] = useState(true);
   const [isPushActive, setIsPushActive] = useState(false);
   const [currentFortune, setCurrentFortune] = useState<FortuneItem | null>(null);
   const [isCardFlipped, setIsCardFlipped] = useState(false);
@@ -165,6 +167,7 @@ export function App() {
     setIsPushActive(false);
     setCurrentFortune(null);
     setIsCardFlipped(false);
+    setIsGuideOpen(true);
     setLogs([
       createLog('SYSTEM', 'reset_all -> 초기 상태로 복구되었습니다.'),
       createLog('STATE', "device_frame = 'iphone', dark_mode = false"),
@@ -188,14 +191,26 @@ export function App() {
           </h1>
         </div>
 
-        <button
-          type="button"
-          onClick={handleReset}
-          className="flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-4 py-2 text-sm font-extrabold text-white shadow-md transition-all duration-200 hover:from-red-600 hover:to-orange-600 active:scale-95"
-        >
-          <RotateCcw className="h-4 w-4" />
-          <span>처음으로 (Reset)</span>
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setIsGuideOpen(true)}
+            className="flex cursor-pointer items-center gap-1.5 rounded-xl border border-indigo-200 bg-indigo-50 px-3.5 py-2 text-sm font-extrabold text-indigo-700 transition-all duration-200 hover:bg-indigo-100 active:scale-95"
+          >
+            <HelpCircle className="h-4 w-4" />
+            <span>화면 설명</span>
+          </button>
+
+          <button
+            type="button"
+            data-guide-id="reset-btn"
+            onClick={handleReset}
+            className="flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 px-4 py-2 text-sm font-extrabold text-white shadow-md transition-all duration-200 hover:from-red-600 hover:to-orange-600 active:scale-95"
+          >
+            <RotateCcw className="h-4 w-4" />
+            <span>처음으로 (Reset)</span>
+          </button>
+        </div>
       </header>
 
       {/* 상단 배너 (2줄 핵심 가이드) */}
@@ -260,6 +275,8 @@ export function App() {
           <TechInfoPanel logs={logs} />
         </div>
       </main>
+
+      {isGuideOpen && <ScreenGuideOverlay onClose={() => setIsGuideOpen(false)} />}
     </div>
   );
 }

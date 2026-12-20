@@ -32,7 +32,10 @@ export function DeviceController({
         </div>
 
         {/* 1. 기기 프레임 전환 토글 */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+        <div
+          data-guide-id="device-frame"
+          className="rounded-xl border border-slate-200 bg-slate-50/70 p-3"
+        >
           <div className="mb-2 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700">1. 기기 프레임 전환</span>
             <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-semibold text-indigo-700">
@@ -80,7 +83,10 @@ export function DeviceController({
         </div>
 
         {/* 2. 화면 테마 모드 */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+        <div
+          data-guide-id="device-theme"
+          className="rounded-xl border border-slate-200 bg-slate-50/70 p-3"
+        >
           <div className="mb-2 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700">2. 스마트폰 화면 테마</span>
             <span
@@ -122,7 +128,10 @@ export function DeviceController({
         </div>
 
         {/* 3. 알림(Push Notification) 테스트 버튼 */}
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-3">
+        <div
+          data-guide-id="device-push"
+          className="rounded-xl border border-slate-200 bg-slate-50/70 p-3"
+        >
           <div className="mb-2 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700">3. 푸시 알림(Push) 테스트</span>
             <span className="text-[11px] font-medium text-slate-500">3초 후 자동 닫힘</span>

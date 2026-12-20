@@ -169,7 +169,10 @@ export function SmartphoneMockup({
           </header>
 
           {/* 앱 메인 콘텐츠 영역 */}
-          <div className="thin-scrollbar flex-1 overflow-y-auto p-3.5">
+          <div
+            data-guide-id="phone-screen"
+            className="thin-scrollbar flex-1 overflow-y-auto p-3.5"
+          >
             {/* TAB 1: 홈 (오늘의 동아리 미션 체크리스트) */}
             {activeTab === 'home' && (
               <div className="flex flex-col gap-3">
@@ -521,6 +524,7 @@ export function SmartphoneMockup({
 
           {/* 하단 네비게이션 바 (Bottom Navigation) */}
           <nav
+            data-guide-id="phone-tabs"
             className={`grid shrink-0 grid-cols-3 border-t px-2 py-1.5 transition-colors duration-300 ${
               isDarkMode
                 ? 'border-slate-800 bg-slate-900'
