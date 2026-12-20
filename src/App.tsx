@@ -3,6 +3,7 @@ import { HelpCircle, RotateCcw, Smartphone } from 'lucide-react';
 import { DeviceController } from './components/DeviceController';
 import { ScreenGuideOverlay } from './components/ScreenGuideOverlay';
 import { SmartphoneMockup } from './components/SmartphoneMockup';
+import { StartScreen } from './components/StartScreen';
 import { TechInfoPanel } from './components/TechInfoPanel';
 import { FORTUNE_POOL, INITIAL_STATE, loadInitialState, STORAGE_KEY } from './data/initialData';
 import type { DeviceStyle, FortuneItem, LogEntry, PersistedAppState, TabId } from './types';
@@ -30,6 +31,7 @@ const TAB_LABELS: Record<TabId, string> = {
 export function App() {
   const [appState, setAppState] = useState<PersistedAppState>(() => loadInitialState());
   const [resetCount, setResetCount] = useState(0);
+  const [hasStarted, setHasStarted] = useState(false);
   const [isGuideOpen, setIsGuideOpen] = useState(true);
   const [isPushActive, setIsPushActive] = useState(false);
   const [currentFortune, setCurrentFortune] = useState<FortuneItem | null>(null);
@@ -167,12 +169,24 @@ export function App() {
     setIsPushActive(false);
     setCurrentFortune(null);
     setIsCardFlipped(false);
+    setHasStarted(false);
     setIsGuideOpen(true);
     setLogs([
       createLog('SYSTEM', 'reset_all -> 초기 상태로 복구되었습니다.'),
       createLog('STATE', "device_frame = 'iphone', dark_mode = false"),
     ]);
   };
+
+  if (!hasStarted) {
+    return (
+      <StartScreen
+        onStart={() => {
+          setHasStarted(true);
+          setIsGuideOpen(true);
+        }}
+      />
+    );
+  }
 
   return (
     <div className="flex h-screen w-screen flex-col overflow-hidden bg-slate-100 text-slate-900">
