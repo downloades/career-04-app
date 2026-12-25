@@ -14,6 +14,7 @@ Visitors can switch between iPhone (iOS) and Galaxy (Android) device frames, tog
 ### 1. Overview
 
 This project is designed for **PC 4 (Mobile App Developer)** at the **CodeOn Career Experience Center (코드온 진로 체험관)**.  
+All user-facing UI, menus, mission checklists, fortune cards, push notifications, and guided overlays in the system are built in **Korean (`lang="ko"`)** (with standard English developer tags such as `TOUCH EVENT`, `STATE`, `PUSH`, `STORAGE`, and `SYSTEM` in the live event console).  
 Instead of passively reading about what mobile app developers do, students and visitors directly operate a simulated smartphone on screen while observing how UI state, device frames, theme settings, local storage, and touch events work under the hood.
 
 ### 2. Key Features
@@ -162,6 +163,7 @@ npm run lint
 ### 1. 프로젝트 개요
 
 이 프로젝트는 **코드온 진로 체험관 — PC 4. 앱 개발자 (Mobile App Developer)** 부스를 위해 제작된 인터랙티브 진로 체험 웹 애플리케이션입니다.  
+이 시스템의 모든 사용자 화면(UI), 메뉴, 미션 체크리스트, 운세 카드, 푸시 알림 및 안내 오버레이는 **한국어(`lang="ko"`)로 제작**되었습니다(단, 개발자용 실시간 이벤트 로그 콘솔의 `TOUCH EVENT`, `STATE`, `PUSH`, `STORAGE`, `SYSTEM` 태그 등은 표준 영문 기술 표기를 사용합니다).  
 체험자는 단순히 설명을 읽는 대신, 화면 중앙의 스마트폰 목업을 직접 터치(클릭)하고 좌측 컨트롤러로 기기 프레임(아이폰/갤럭시), 다크 모드, 푸시 알림을 조작하며 우측 콘솔에서 앱 내부 상태 변화와 이벤트 로그를 실시간으로 확인할 수 있습니다.
 
 ### 2. 주요 기능
