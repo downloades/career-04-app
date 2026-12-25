@@ -154,6 +154,8 @@ npm run preview
 npm run lint
 ```
 
+> **Note**: This system was designed, built, and documented with the assistance of **Google Antigravity** (AI agentic coding assistant).
+
 ---
 
 <a id="korean-documentation"></a>
@@ -302,3 +304,5 @@ npm run preview
 # 5. Oxlint 코드 린트 검사
 npm run lint
 ```
+
+> **참고**: 이 시스템은 AI 에이전트 **Google Antigravity**의 도움을 받아 설계·구현 및 문서화되었습니다.
